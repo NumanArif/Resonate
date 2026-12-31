@@ -35,7 +35,7 @@ It asks for the keystore password on the very first run (Keychain), releases the
        ./scripts/release.sh                   # first release, as is
        ./scripts/release.sh --bump patch      # every later release
 
-5. Install `dist/Resonate.apk` on a test phone, check it, then click Publish on the draft in GitHub, or run `./scripts/release.sh --publish` instead of step 4 to publish immediately.
+5. Install `dist/Resonate_<code>_<version>.apk` on a test phone, check it, then click Publish on the draft in GitHub, or run `./scripts/release.sh --publish` instead of step 4 to publish immediately.
 
 The script reads the password from the Keychain, rebrands, refuses to run on a dirty or unpushed tree or when the version did not increase, builds with the release key, verifies the APK signature with `apksigner`, prints the signer certificate SHA-256 (it must be the same for every release), writes `update.json` and creates the GitHub release.
 
