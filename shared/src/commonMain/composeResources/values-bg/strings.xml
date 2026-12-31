@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">Назад</string>
-    <string name="title_activity_about">Относно NewPipe</string>
+    <string name="title_activity_about">Относно Resonate</string>
     <string name="title_licenses">Лицензи на трети страни</string>
     <string name="license">От %1$s под %2$s</string>
     <string name="tab_about">За нас и ЧЗВ</string>
@@ -11,15 +11,15 @@
     <string name="contribution_encouragement">Независимо дали имате идеи за превод, промени в дизайна, почистване на кода или наистина сериозни промени в кода – помощта винаги е добре дошла. Колкото повече се направи, толкова по-добре става!</string>
     <string name="view_on_github">Преглед в GitHub</string>
     <string name="donation_title">Дарете</string>
-    <string name="donation_encouragement">NewPipe е разработен от доброволци, които прекарват свободното си време, за да ви осигурят най-доброто потребителско изживяване. Дарете, за да помогнете на разработчиците да направят NewPipe още по-добър, докато се наслаждават на чаша кафе.</string>
+    <string name="donation_encouragement">Resonate е разработен от доброволци, които прекарват свободното си време, за да ви осигурят най-доброто потребителско изживяване. Дарете, за да помогнете на разработчиците да направят Resonate още по-добър, докато се наслаждават на чаша кафе.</string>
     <string name="give_back">Върни обратно</string>
     <string name="website_title">Уебсайт</string>
-    <string name="website_encouragement">Посетете уебсайта на NewPipe за повече информация и новини.</string>
-    <string name="privacy_policy_title">Политика за поверителност на NewPipe</string>
-    <string name="privacy_policy_encouragement">Проектът NewPipe приема вашата поверителност много сериозно. Затова приложението не събира никакви данни без вашето съгласие.\nПолитиката за поверителност на NewPipe подробно обяснява какви данни се изпращат и съхраняват при изпращане на доклад за срив.</string>
+    <string name="website_encouragement">Посетете уебсайта на Resonate за повече информация и новини.</string>
+    <string name="privacy_policy_title">Политика за поверителност на Resonate</string>
+    <string name="privacy_policy_encouragement">Проектът Resonate приема вашата поверителност много сериозно. Затова приложението не събира никакви данни без вашето съгласие.\nПолитиката за поверителност на Resonate подробно обяснява какви данни се изпращат и съхраняват при изпращане на доклад за срив.</string>
     <string name="read_privacy_policy">Прочетете политиката за поверителност</string>
-    <string name="app_license_title">Лиценз на NewPipe</string>
-    <string name="app_license">NewPipe е софтуер с авторско право: Можете да го използвате, изучавате, споделяте и подобрявате по ваше желание. По-конкретно, можете да го разпространявате и/или променяте съгласно условията на Общия публичен лиценз на GNU, публикуван от Фондацията за свободен софтуер, или версия 3 на Лиценза, или (по ваш избор) всяка по-късна версия.</string>
+    <string name="app_license_title">Лиценз на Resonate</string>
+    <string name="app_license">Resonate е софтуер с авторско право: Можете да го използвате, изучавате, споделяте и подобрявате по ваше желание. По-конкретно, можете да го разпространявате и/или променяте съгласно условията на Общия публичен лиценз на GNU, публикуван от Фондацията за свободен софтуер, или версия 3 на Лиценза, или (по ваш избор) всяка по-късна версия.</string>
     <string name="read_full_license">Прочетете лиценза</string>
     <string name="faq_title">Често задавани въпроси</string>
     <string name="faq_description">Ако имате проблеми с използването на приложението, не забравяйте да разгледате тези отговори на често задавани въпроси!</string>
@@ -224,7 +224,7 @@
     <string name="delete_search_history_alert">Да се изтрие ли цялата история на търсене?</string>
     <string name="search_history_deleted">Историята на търсене е изтрита</string>
     <string name="clear_cookie_title">Изчистване на бисквитките от reCAPTCHA</string>
-    <string name="clear_cookie_summary">Изчистете бисквитките, които NewPipe съхранява, когато разрешите reCAPTCHA</string>
+    <string name="clear_cookie_summary">Изчистете бисквитките, които Resonate съхранява, когато разрешите reCAPTCHA</string>
     <string name="recaptcha_cookies_cleared">Бисквитките от reCAPTCHA бяха почистени</string>
     <string name="app_language_title">Език на интерфейса</string>
     <string name="systems_language">Система по подразбиране</string>
@@ -386,7 +386,7 @@
     <string name="reset_all_settings">Нулирането на всички настройки ще отхвърли всички ваши предпочитани настройки и ще рестартира приложението. \n \nСигурни ли сте, че искате да продължите?</string>
     <string name="import_network_expensive_warning">Това действие може да изразходва голямо количество данни от вашия трафик. \n \nЖелаете ли да продължите?</string>
     <string name="import_settings">Искате ли да внесете и настройки?</string>
-    <string name="import_settings_vulnerable_format">Настройките в изнасяния файл, който се внася, използват уязвим формат, който е отпаднал от NewPipe 0.27.0. Уверете се, че внесеният износ е от надежден източник, и предпочитайте в бъдеще да използвате само изнасяния, получени от NewPipe 0.27.0 или по-нова версия. Поддръжката за внасяне на настройки в този уязвим формат скоро ще бъде напълно премахната и тогава старите версии на NewPipe вече няма да могат да внасят настройки на изнесени от нови версии.</string>
+    <string name="import_settings_vulnerable_format">Настройките в изнасяния файл, който се внася, използват уязвим формат, който е отпаднал от Resonate 0.27.0. Уверете се, че внесеният износ е от надежден източник, и предпочитайте в бъдеще да използвате само изнасяния, получени от Resonate 0.27.0 или по-нова версия. Поддръжката за внасяне на настройки в този уязвим формат скоро ще бъде напълно премахната и тогава старите версии на Resonate вече няма да могат да внасят настройки на изнесени от нови версии.</string>
     <string name="export_complete_toast">Изнасянето приключи</string>
     <string name="no_valid_zip_file">Невалиден ZIP файл</string>
     <string name="could_not_import_all_files">Внимание: не всички файлове бяха внесени успешно.</string>

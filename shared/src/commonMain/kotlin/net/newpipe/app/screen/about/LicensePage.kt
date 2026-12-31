@@ -107,8 +107,8 @@ fun LicensePageContent(
                         .wrapContentWidth(Alignment.End),
                     onClick = {
                         licenseToShow = License(
-                            name = "NewPipe",
-                            website = "https://newpipe.net/",
+                            name = "Resonate",
+                            website = "https://github.com/NumanArif/Resonate",
                             spdxID = "GPL-3.0-or-later"
                         )
                         shouldShowLicenseDialog = true

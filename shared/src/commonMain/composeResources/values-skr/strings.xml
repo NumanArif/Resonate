@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">پچھوں</string>
-    <string name="title_activity_about">NewPipe بارے</string>
+    <string name="title_activity_about">Resonate بارے</string>
     <string name="title_licenses">تریجھی دھر دے لائسنس</string>
     <string name="license">%1$s کنوں، %2$s دے تحت</string>
     <string name="tab_about">بارے تے عام سوال</string>
@@ -11,15 +11,15 @@
     <string name="contribution_encouragement">چاہے تہاݙے کول ترجمے، ڈیزائن دی تبدیلی، کوڈ دی صفائی یا ٻہوں وݙیاں کوڈ تبدیلیاں بارے خیال ہوون—مدد ہمیشاں خوش آمدید ہے۔ جتنا ودھ کم تھیسی، اتنا چنڳا تھیندا ویسی!</string>
     <string name="view_on_github">GitHub تے ݙیکھو</string>
     <string name="donation_title">عطیہ ݙیوو</string>
-    <string name="donation_encouragement">NewPipe رضاکار تیار کریندن جیہڑے اپݨا فارغ ویلھا تہاکوں بہترین تجربہ ݙیوݨ وچ لڳیندن۔ ڈویلپراں دی مدد کرو تاں جو او کافی پیندے ہوئے NewPipe کوں ہور چنڳا بݨا سڳن۔</string>
+    <string name="donation_encouragement">Resonate رضاکار تیار کریندن جیہڑے اپݨا فارغ ویلھا تہاکوں بہترین تجربہ ݙیوݨ وچ لڳیندن۔ ڈویلپراں دی مدد کرو تاں جو او کافی پیندے ہوئے Resonate کوں ہور چنڳا بݨا سڳن۔</string>
     <string name="give_back">بدلے وچ ݙیوو</string>
     <string name="website_title">ویب سائٹ</string>
-    <string name="website_encouragement">ودھ معلومات تے خبراں کیتے NewPipe دی ویب سائٹ ݙیکھو۔</string>
-    <string name="privacy_policy_title">NewPipe دی رازداری دی پالیسی</string>
-    <string name="privacy_policy_encouragement">NewPipe منصوبہ تہاݙی رازداری کوں ٻہوں سنجیدگی نال گھندے۔ ایں کیتے ایپ تہاݙی رضامندی توں بغیر کوئی ڈیٹا جمع کائنی کریندی۔\nNewPipe دی رازداری دی پالیسی تفصیل نال سمجھیندی ہے جو جݙاں تساں کریش رپورٹ بھیڄیندے ہیوے تاں کیہڑا ڈیٹا بھیڄیا تے محفوظ کیتا ویندے۔</string>
+    <string name="website_encouragement">ودھ معلومات تے خبراں کیتے Resonate دی ویب سائٹ ݙیکھو۔</string>
+    <string name="privacy_policy_title">Resonate دی رازداری دی پالیسی</string>
+    <string name="privacy_policy_encouragement">Resonate منصوبہ تہاݙی رازداری کوں ٻہوں سنجیدگی نال گھندے۔ ایں کیتے ایپ تہاݙی رضامندی توں بغیر کوئی ڈیٹا جمع کائنی کریندی۔\nResonate دی رازداری دی پالیسی تفصیل نال سمجھیندی ہے جو جݙاں تساں کریش رپورٹ بھیڄیندے ہیوے تاں کیہڑا ڈیٹا بھیڄیا تے محفوظ کیتا ویندے۔</string>
     <string name="read_privacy_policy">رازداری دی پالیسی پڑھو</string>
-    <string name="app_license_title">NewPipe دا لائسنس</string>
-    <string name="app_license">NewPipe کاپی لیفٹ آزاد سافٹ ویئر ہے: تساں اینکوں اپݨی مرضی نال ورت، پڑھ، ونڈ تے بہتر بݨا سڳدے ہیوے۔ خاص طور تے تساں اینکوں GNU جنرل پبلک لائسنس دیاں شرطاں دے تحت ونڈ تے/یا تبدیل کر سڳدے ہیوے، جیویں فری سافٹ ویئر فاؤنڈیشن شائع کیتے، چاہے لائسنس دا ورژن 3 ہووے یا (تہاݙی مرضی نال) بعد دا کوئی ورژن۔</string>
+    <string name="app_license_title">Resonate دا لائسنس</string>
+    <string name="app_license">Resonate کاپی لیفٹ آزاد سافٹ ویئر ہے: تساں اینکوں اپݨی مرضی نال ورت، پڑھ، ونڈ تے بہتر بݨا سڳدے ہیوے۔ خاص طور تے تساں اینکوں GNU جنرل پبلک لائسنس دیاں شرطاں دے تحت ونڈ تے/یا تبدیل کر سڳدے ہیوے، جیویں فری سافٹ ویئر فاؤنڈیشن شائع کیتے، چاہے لائسنس دا ورژن 3 ہووے یا (تہاݙی مرضی نال) بعد دا کوئی ورژن۔</string>
     <string name="read_full_license">لائسنس پڑھو</string>
     <string name="faq_title">اکثر پچھے ونڄݨ آلے سوال</string>
     <string name="faq_description">جے تہاکوں ایپ ورتݨ وچ اوکھ تھیندی پئی ہے تاں عام سوالاں دے اے جواب ضرور ݙیکھو!</string>
@@ -264,7 +264,7 @@
     <string name="clear_cookie_title">reCAPTCHA کوکیز صاف کرو</string>
     <string name="settings_category_player_notification_title">پلیئر اطلاع</string>
     <string name="settings_category_player_notification_summary">ایں ویلے چلدی اسٹریم دی اطلاع ترتیب ݙیو</string>
-    <string name="clear_cookie_summary">او کوکیز صاف کرو جیہڑیاں NewPipe اوں ویلھے محفوظ کریندے جݙاں تساں reCAPTCHA حل کریندے ہیوے</string>
+    <string name="clear_cookie_summary">او کوکیز صاف کرو جیہڑیاں Resonate اوں ویلھے محفوظ کریندے جݙاں تساں reCAPTCHA حل کریندے ہیوے</string>
     <string name="show_age_restricted_content_title">عمر دی پابندی آلا مواد ݙکھاؤ</string>
     <string name="show_age_restricted_content_summary">او مواد ݙکھاؤ جیہڑا عمر دی حد (جیویں 18+) پاروں ٻالاں کیتے مناسب کائنی ہو سڳدا</string>
     <string name="recaptcha_cookies_cleared">reCAPTCHA کوکیز صاف تھی ڳئیاں ہن</string>
@@ -386,7 +386,7 @@
     <string name="reset_all_settings">ساریاں ترتیباں بحال کرݨ نال تہاݙیاں ساریاں پسندیدہ ترتیباں چھٹ ویسن تے ایپ ول شروع تھیسی۔\n\nکیا تساں واقعی اڳوں ودھݨ چاہندے ہیوے؟</string>
     <string name="import_network_expensive_warning">یاد رکھو جو ایں عمل تے نیٹ ورک ٻہوں ورتیا ونڄ سڳدے۔\n\nکیا تساں جاری رکھݨ چاہندے ہیوے؟</string>
     <string name="import_settings">کیا تساں ترتیباں وی درآمد کرݨ چاہندے ہیوے؟</string>
-    <string name="import_settings_vulnerable_format">درآمد تھیوݨ آلی برآمد وچلیاں ترتیباں ہک کمزور فارمیٹ ورتیندیاں ہن جیہڑا NewPipe 0.27.0 کنوں متروک تھی ڳیا ہے۔ یقینی بݨاؤ جو درآمد تھیوݨ آلی برآمد کہیں بھروسے آلی جاہ کنوں ہے، تے اڳوں تے صرف NewPipe 0.27.0 یا اوندے کنوں نویں ورژن کنوں حاصل کیتیاں برآمداں ورتݨ کوں ترجیح ݙیو۔ ایں کمزور فارمیٹ وچ ترتیباں درآمد کرݨ دا سہارا جلد مکمل طور تے ختم کر ݙتا ویسی، تے ول پراݨے ورژن نویں ورژناں دیاں برآمداں دیاں ترتیباں درآمد نی کر سڳسن۔</string>
+    <string name="import_settings_vulnerable_format">درآمد تھیوݨ آلی برآمد وچلیاں ترتیباں ہک کمزور فارمیٹ ورتیندیاں ہن جیہڑا Resonate 0.27.0 کنوں متروک تھی ڳیا ہے۔ یقینی بݨاؤ جو درآمد تھیوݨ آلی برآمد کہیں بھروسے آلی جاہ کنوں ہے، تے اڳوں تے صرف Resonate 0.27.0 یا اوندے کنوں نویں ورژن کنوں حاصل کیتیاں برآمداں ورتݨ کوں ترجیح ݙیو۔ ایں کمزور فارمیٹ وچ ترتیباں درآمد کرݨ دا سہارا جلد مکمل طور تے ختم کر ݙتا ویسی، تے ول پراݨے ورژن نویں ورژناں دیاں برآمداں دیاں ترتیباں درآمد نی کر سڳسن۔</string>
     <string name="export_complete_toast">برآمد تھی ڳیا</string>
     <string name="no_valid_zip_file">کوئی درست ZIP فائل کائنی</string>
     <string name="could_not_import_all_files">خبردار: ساریاں فائلاں درآمد کائنی تھی سڳیاں۔</string>

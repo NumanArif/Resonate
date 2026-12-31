@@ -58,7 +58,7 @@ class ComposeBackupRestoreHost(private val context: Context) : BackupRestoreHost
         }
 
         BackupFile.DATA_EXPORT -> {
-            val name = "NewPipeData-${timestamp(DATA_DATE_PATTERN, Locale.US)}.zip"
+            val name = "ResonateData-${timestamp(DATA_DATE_PATTERN, Locale.US)}.zip"
             StoredFileHelper.getNewPicker(context, name, ZIP_MIME_TYPE, lastBackupFile())
         }
 

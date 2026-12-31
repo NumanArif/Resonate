@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_activity_about">NewPipe بارے</string>
+    <string name="title_activity_about">Resonate بارے</string>
     <string name="title_licenses">تریجھی دھر دے لائسنس</string>
     <string name="tab_about">بارے تے عام سوال</string>
     <string name="tab_licenses">لائسنس</string>
@@ -9,15 +9,15 @@
     <string name="contribution_encouragement">چاہے تہاݙے کول ترجمے، ڈیزائن دی تبدیلی، کوڈ دی صفائی یا ٻہوں وݙیاں کوڈ تبدیلیاں بارے خیال ہوون—مدد ہمیشاں خوش آمدید ہے۔ جتنا ودھ کم تھیسی، اتنا چنڳا تھیندا ویسی!</string>
     <string name="view_on_github">GitHub تے ݙیکھو</string>
     <string name="donation_title">عطیہ ݙیوو</string>
-    <string name="donation_encouragement">NewPipe رضاکار تیار کریندن جیہڑے اپݨا فارغ ویلھا تہاکوں بہترین تجربہ ݙیوݨ وچ لڳیندن۔ ڈویلپراں دی مدد کرو تاں جو او کافی پیندے ہوئے NewPipe کوں ہور چنڳا بݨا سڳن۔</string>
+    <string name="donation_encouragement">Resonate رضاکار تیار کریندن جیہڑے اپݨا فارغ ویلھا تہاکوں بہترین تجربہ ݙیوݨ وچ لڳیندن۔ ڈویلپراں دی مدد کرو تاں جو او کافی پیندے ہوئے Resonate کوں ہور چنڳا بݨا سڳن۔</string>
     <string name="give_back">بدلے وچ ݙیوو</string>
     <string name="website_title">ویب سائٹ</string>
-    <string name="website_encouragement">ودھ معلومات تے خبراں کیتے NewPipe دی ویب سائٹ ݙیکھو۔</string>
-    <string name="privacy_policy_title">NewPipe دی رازداری دی پالیسی</string>
-    <string name="privacy_policy_encouragement">NewPipe منصوبہ تہاݙی رازداری کوں ٻہوں سنجیدگی نال گھندے۔ ایں کیتے ایپ تہاݙی رضامندی توں بغیر کوئی ڈیٹا جمع کائنی کریندی۔\nNewPipe دی رازداری دی پالیسی تفصیل نال سمجھیندی ہے جو جݙاں تساں کریش رپورٹ بھیڄیندے ہیوے تاں کیہڑا ڈیٹا بھیڄیا تے محفوظ کیتا ویندے۔</string>
+    <string name="website_encouragement">ودھ معلومات تے خبراں کیتے Resonate دی ویب سائٹ ݙیکھو۔</string>
+    <string name="privacy_policy_title">Resonate دی رازداری دی پالیسی</string>
+    <string name="privacy_policy_encouragement">Resonate منصوبہ تہاݙی رازداری کوں ٻہوں سنجیدگی نال گھندے۔ ایں کیتے ایپ تہاݙی رضامندی توں بغیر کوئی ڈیٹا جمع کائنی کریندی۔\nResonate دی رازداری دی پالیسی تفصیل نال سمجھیندی ہے جو جݙاں تساں کریش رپورٹ بھیڄیندے ہیوے تاں کیہڑا ڈیٹا بھیڄیا تے محفوظ کیتا ویندے۔</string>
     <string name="read_privacy_policy">رازداری دی پالیسی پڑھو</string>
-    <string name="app_license_title">NewPipe دا لائسنس</string>
-    <string name="app_license">NewPipe کاپی لیفٹ آزاد سافٹ ویئر ہے: تساں اینکوں اپݨی مرضی نال ورت، پڑھ، ونڈ تے بہتر بݨا سڳدے ہیوے۔ خاص طور تے تساں اینکوں GNU جنرل پبلک لائسنس دیاں شرطاں دے تحت ونڈ تے/یا تبدیل کر سڳدے ہیوے، جیویں فری سافٹ ویئر فاؤنڈیشن شائع کیتے، چاہے لائسنس دا ورژن 3 ہووے یا (تہاݙی مرضی نال) بعد دا کوئی ورژن۔</string>
+    <string name="app_license_title">Resonate دا لائسنس</string>
+    <string name="app_license">Resonate کاپی لیفٹ آزاد سافٹ ویئر ہے: تساں اینکوں اپݨی مرضی نال ورت، پڑھ، ونڈ تے بہتر بݨا سڳدے ہیوے۔ خاص طور تے تساں اینکوں GNU جنرل پبلک لائسنس دیاں شرطاں دے تحت ونڈ تے/یا تبدیل کر سڳدے ہیوے، جیویں فری سافٹ ویئر فاؤنڈیشن شائع کیتے، چاہے لائسنس دا ورژن 3 ہووے یا (تہاݙی مرضی نال) بعد دا کوئی ورژن۔</string>
     <string name="read_full_license">لائسنس پڑھو</string>
     <string name="faq_title">اکثر پچھے ونڄݨ آلے سوال</string>
     <string name="faq_description">جے تہاکوں ایپ ورتݨ وچ اوکھ تھیندی پئی ہے تاں عام سوالاں دے اے جواب ضرور ݙیکھو!</string>
@@ -287,7 +287,7 @@
     <string name="settings_category_player_notification_title">پلیئر اطلاع</string>
     <string name="settings_category_player_notification_summary">ایں ویلے چلدی اسٹریم دی اطلاع ترتیب ݙیو</string>
     <string name="background_player_playing_toast">پس منظر وچ چلدا پئے</string>
-    <string name="clear_cookie_summary">او کوکیز صاف کرو جیہڑیاں NewPipe اوں ویلھے محفوظ کریندے جݙاں تساں reCAPTCHA حل کریندے ہیوے</string>
+    <string name="clear_cookie_summary">او کوکیز صاف کرو جیہڑیاں Resonate اوں ویلھے محفوظ کریندے جݙاں تساں reCAPTCHA حل کریندے ہیوے</string>
     <string name="popup_playing_toast">پاپ اپ موڈ وچ چلدا پئے</string>
     <string name="show_age_restricted_content_title">عمر دی پابندی آلا مواد ݙکھاؤ</string>
     <string name="show_age_restricted_content_summary">او مواد ݙکھاؤ جیہڑا عمر دی حد (جیویں 18+) پاروں ٻالاں کیتے مناسب کائنی ہو سڳدا</string>
@@ -328,11 +328,11 @@
     <string name="image_quality_low">گھٹ کوالٹی</string>
     <string name="file">فائل</string>
     <string name="image_quality_medium">درمیانی کوالٹی</string>
-    <string name="notification_channel_name">NewPipe اطلاع</string>
+    <string name="notification_channel_name">Resonate اطلاع</string>
     <string name="image_quality_high">اُچی کوالٹی</string>
-    <string name="notification_channel_description">NewPipe دے پلیئر واسطے اطلاعات</string>
+    <string name="notification_channel_description">Resonate دے پلیئر واسطے اطلاعات</string>
     <string name="app_update_notification_channel_name">ایپ تازہ کاری اطلاع</string>
-    <string name="app_update_notification_channel_description">NewPipe دے نویں ورژنز واسطے اطلاعات</string>
+    <string name="app_update_notification_channel_description">Resonate دے نویں ورژنز واسطے اطلاعات</string>
     <string name="channel_tab_videos">ویڈیواں</string>
     <string name="channel_tab_tracks">ٹریک</string>
     <string name="hash_channel_name">ویڈیو ہیش اطلاع</string>
@@ -369,7 +369,7 @@
     <string name="select_a_kiosk">ہک کیوسک چُݨو</string>
     <string name="saved_tabs_invalid_json">محفوظ ٹیباں پڑھیاں کائنی ونڄ سڳیاں، ایں کیتے طے شدہ ورتیاں ویندیاں پئیاں ہن</string>
     <string name="blank_page_summary">خالی صفحہ</string>
-    <string name="restricted_video_no_stream">اے ویڈیو عمر دی پابندی آلی ھے۔\nعمر دی پابندی آلیاں ویڈیوز بارے YouTube دیاں نویاں پالیسیاں دی وجہ توں، NewPipe ایندی کہیں وی ویڈیو اسٹریم تئیں کائنی پُڄ سڳدا تے ایں واسطے اینکوں چلاوݨ توں قاصر ھے۔</string>
+    <string name="restricted_video_no_stream">اے ویڈیو عمر دی پابندی آلی ھے۔\nعمر دی پابندی آلیاں ویڈیوز بارے YouTube دیاں نویاں پالیسیاں دی وجہ توں، Resonate ایندی کہیں وی ویڈیو اسٹریم تئیں کائنی پُڄ سڳدا تے ایں واسطے اینکوں چلاوݨ توں قاصر ھے۔</string>
     <string name="fast_mode">تیز موڈ</string>
     <string name="kiosk_page_summary">کیوسک صفحہ</string>
     <string name="channel_page_summary">چینل صفحہ</string>
@@ -419,7 +419,7 @@
     <string name="enable_streams_notifications_title">نویاں سٹریماں دیاں اطلاعاں</string>
     <string name="no_streams_available_download">ڈاؤن لوڈ کرݨ واسطے کوئی اسٹریم دستیاب کائنی</string>
     <string name="enable_streams_notifications_summary">سبسکرپشناں کنوں نویاں سٹریماں بارے اطلاع ݙیوو</string>
-    <string name="error_report_notification_title">NewPipe کوں ہک خرابی ملی ھے، رپورٹ کرݨ واسطے دباؤ</string>
+    <string name="error_report_notification_title">Resonate کوں ہک خرابی ملی ھے، رپورٹ کرݨ واسطے دباؤ</string>
     <string name="streams_notifications_interval_title">جانچ دی تعدد</string>
     <string name="error_report_notification_toast">ہک خرابی تھی ڳئی ھے، اطلاع ݙیکھو</string>
     <string name="streams_notifications_network_title">ضروری نیٹ ورک کنکشن</string>
@@ -482,7 +482,7 @@
     </plurals>
     <string name="import_settings">کیا تساں ترتیباں وی درآمد کرݨ چاہندے ہیوے؟</string>
     <string name="no_one_watching">کوئی کائنی ݙیکھدا پیا</string>
-    <string name="import_settings_vulnerable_format">درآمد تھیوݨ آلی برآمد وچلیاں ترتیباں ہک کمزور فارمیٹ ورتیندیاں ہن جیہڑا NewPipe 0.27.0 کنوں متروک تھی ڳیا ہے۔ یقینی بݨاؤ جو درآمد تھیوݨ آلی برآمد کہیں بھروسے آلی جاہ کنوں ہے، تے اڳوں تے صرف NewPipe 0.27.0 یا اوندے کنوں نویں ورژن کنوں حاصل کیتیاں برآمداں ورتݨ کوں ترجیح ݙیو۔ ایں کمزور فارمیٹ وچ ترتیباں درآمد کرݨ دا سہارا جلد مکمل طور تے ختم کر ݙتا ویسی، تے ول پراݨے ورژن نویں ورژناں دیاں برآمداں دیاں ترتیباں درآمد نی کر سڳسن۔</string>
+    <string name="import_settings_vulnerable_format">درآمد تھیوݨ آلی برآمد وچلیاں ترتیباں ہک کمزور فارمیٹ ورتیندیاں ہن جیہڑا Resonate 0.27.0 کنوں متروک تھی ڳیا ہے۔ یقینی بݨاؤ جو درآمد تھیوݨ آلی برآمد کہیں بھروسے آلی جاہ کنوں ہے، تے اڳوں تے صرف Resonate 0.27.0 یا اوندے کنوں نویں ورژن کنوں حاصل کیتیاں برآمداں ورتݨ کوں ترجیح ݙیو۔ ایں کمزور فارمیٹ وچ ترتیباں درآمد کرݨ دا سہارا جلد مکمل طور تے ختم کر ݙتا ویسی، تے ول پراݨے ورژن نویں ورژناں دیاں برآمداں دیاں ترتیباں درآمد نی کر سڳسن۔</string>
     <string name="export_complete_toast">برآمد تھی ڳیا</string>
     <string name="no_valid_zip_file">کوئی درست ZIP فائل کائنی</string>
     <plurals name="watching">
@@ -541,7 +541,7 @@
     <string name="preferred_player_fetcher_notification_title">معلومات گھندے پئے ہیں…</string>
     <string name="preferred_player_fetcher_notification_message">منگیا ڳیا مواد لوڈ تھیندا پئے</string>
     <string name="create_playlist">نویں پلے لسٹ</string>
-    <string name="msg_running">NewPipe ڈاؤن لوڈ کریندا پئے</string>
+    <string name="msg_running">Resonate ڈاؤن لوڈ کریندا پئے</string>
     <string name="msg_running_detail">تفصیلات واسطے دباؤ</string>
     <string name="duplicate_in_playlist">جیہڑیاں پلے لسٹاں دھندلیاں ہن انہاں وچ اے شے پہلے ای موجود ہے۔</string>
     <string name="rename_playlist">ناں بدلو</string>
@@ -618,14 +618,14 @@
     <string name="playback_reset">ری سیٹ کرو</string>
     <string name="percent">فیصد</string>
     <string name="semitone">ادھا سر</string>
-    <string name="start_accept_privacy_policy">یورپی جنرل ڈیٹا پروٹیکشن ریگولیشن (GDPR) دی پابندی کیتے، اساں تہاݙی توجہ NewPipe دی رازداری دی پالیسی ݙو ݙیویندے ہئیں۔ مہربانی کرے اینکوں غور نال پڑھو۔\nساکوں بگ رپورٹ بھیڄݨ کیتے تہاکوں اینکوں قبول کرݨا پوسی۔</string>
+    <string name="start_accept_privacy_policy">یورپی جنرل ڈیٹا پروٹیکشن ریگولیشن (GDPR) دی پابندی کیتے، اساں تہاݙی توجہ Resonate دی رازداری دی پالیسی ݙو ݙیویندے ہئیں۔ مہربانی کرے اینکوں غور نال پڑھو۔\nساکوں بگ رپورٹ بھیڄݨ کیتے تہاکوں اینکوں قبول کرݨا پوسی۔</string>
     <string name="accept">قبول کرو</string>
     <string name="decline">انکار کرو</string>
-    <string name="auto_update_check_description">NewPipe ویلھے ویلھے خودکار طور تے نویں ورژن ݙیکھ تے دستیاب تھیوݨ تے تہاکوں اطلاع ݙے سڳدے۔\nکیا تساں اے چالو کرݨ چاہندے ہیوے؟</string>
+    <string name="auto_update_check_description">Resonate ویلھے ویلھے خودکار طور تے نویں ورژن ݙیکھ تے دستیاب تھیوݨ تے تہاکوں اطلاع ݙے سڳدے۔\nکیا تساں اے چالو کرݨ چاہندے ہیوے؟</string>
     <string name="minimize_on_exit_summary">مرکزی ویڈیو پلیئر کنوں ٻئی ایپ تے ونڄݨ ویلھے عمل — %s</string>
     <string name="autoplay_summary">چلاوݨ خودکار شروع کرو — %s</string>
-    <string name="app_update_unavailable_toast">تساں NewPipe دا سبھ کنوں نواں ورژن چلیندے پئے ہیوے</string>
-    <string name="app_update_available_notification_title">NewPipe دی تازہ کاری دستیاب ہے!</string>
+    <string name="app_update_unavailable_toast">تساں Resonate دا سبھ کنوں نواں ورژن چلیندے پئے ہیوے</string>
+    <string name="app_update_available_notification_title">Resonate دی تازہ کاری دستیاب ہے!</string>
     <string name="app_update_available_notification_text">%s ڈاؤن لوڈ کرݨ کیتے ٹیپ کرو</string>
     <string name="missions_header_finished">مک ڳیا</string>
     <string name="missions_header_pending">زیر التواء</string>
@@ -657,7 +657,7 @@
     <string name="error_http_unsupported_range">سرور کئی تھریڈاں آلے ڈاؤن لوڈ قبول کائنی کریندا، @string/msg_threads = 1 نال ول کوشش کرو</string>
     <string name="error_http_not_found">کائنی لبھیا</string>
     <string name="error_postprocessing_failed">بعد دی کارروائی ناکام تھی ڳئی</string>
-    <string name="error_postprocessing_stopped">فائل تے کم کریندے ویلھے NewPipe بند تھی ڳیا ہئی</string>
+    <string name="error_postprocessing_stopped">فائل تے کم کریندے ویلھے Resonate بند تھی ڳیا ہئی</string>
     <string name="error_insufficient_storage">ڈیوائس تے کافی خالی جاہ کائنی</string>
     <string name="error_insufficient_storage_left">آلے تے کوئی جاہ کائنی بچی</string>
     <string name="error_progress_lost">پیش رفت گم تھی ڳئی، کیوں جو فائل مٹا ݙتی ڳئی ھئی</string>
@@ -717,14 +717,14 @@
     <string name="feed_update_threshold_summary">آخری تازہ کاری دے بعد دا ویلھا جیندے بعد سبسکرپشن پراݨی سمجھی ویندی ہے — %s</string>
     <string name="feed_load_error">فیڈ لوڈ کرݨ وچ غلطی</string>
     <string name="feed_load_error_account_info">\'%s\' دی فیڈ لوڈ کائنی تھی سڳی۔</string>
-    <string name="feed_load_error_terminated">مصنف دا اکاؤنٹ ختم کر ݙتا ڳیا ہے۔\nNewPipe اڳوں تے اے فیڈ لوڈ کائنی کر سڳسی۔\nکیا تساں ایں چینل دی سبسکرپشن ختم کرݨ چاہندے ہیوے؟</string>
+    <string name="feed_load_error_terminated">مصنف دا اکاؤنٹ ختم کر ݙتا ڳیا ہے۔\nResonate اڳوں تے اے فیڈ لوڈ کائنی کر سڳسی۔\nکیا تساں ایں چینل دی سبسکرپشن ختم کرݨ چاہندے ہیوے؟</string>
     <string name="feed_load_error_fast_unknown">تیز فیڈ موڈ ایں بارے ودھ معلومات کائنی ݙیندا۔</string>
     <string name="feed_use_dedicated_fetch_method_enable_button">تیز موڈ چالو کرو</string>
     <string name="feed_use_dedicated_fetch_method_disable_button">تیز موڈ بند کرو</string>
-    <string name="feed_use_dedicated_fetch_method_help_text">کیا تہاکوں لڳدے جو فیڈ لوڈ تھیوݨ ٻہوں سُست ہے؟ جے ایویں ہے تاں تیز لوڈنگ چالو کرݨ دی کوشش کرو (تساں اینکوں ترتیباں وچ یا تلے آلا بٹن دبا تے بدل سڳدے ہیوے)۔\n\nNewPipe فیڈ لوڈ کرݨ دے ݙو طریقے ݙیندے:\n• سارا سبسکرپشن چینل گھنݨا، جیہڑا سُست ہے پر مکمل ہے۔\n• مخصوص سروس اینڈ پوائنٹ ورتݨا، جیہڑا تیز ہے پر عام طور تے مکمل کائنی۔\n\nݙوہاں وچ فرق اے ہے جو تیز آلے وچ عام طور تے کجھ معلومات کائنی ہوندیاں، جیویں شے دا دورانیہ یا قسم (لائیو ویڈیواں تے عام ویڈیواں وچ فرق کائنی تھی سڳدا) تے اے گھٹ شئاں واپس کر سڳدے۔\n\nYouTube ہک ایہو جیہی سروس دی مثال ہے جیہڑی اپݨی RSS فیڈ نال اے تیز طریقہ ݙیندی ہے۔\n\nایں کیتے چُݨاؤ ایں تے ہے جو تساں کیا پسند کریندے ہیوے: رفتار یا درست معلومات۔</string>
+    <string name="feed_use_dedicated_fetch_method_help_text">کیا تہاکوں لڳدے جو فیڈ لوڈ تھیوݨ ٻہوں سُست ہے؟ جے ایویں ہے تاں تیز لوڈنگ چالو کرݨ دی کوشش کرو (تساں اینکوں ترتیباں وچ یا تلے آلا بٹن دبا تے بدل سڳدے ہیوے)۔\n\nResonate فیڈ لوڈ کرݨ دے ݙو طریقے ݙیندے:\n• سارا سبسکرپشن چینل گھنݨا، جیہڑا سُست ہے پر مکمل ہے۔\n• مخصوص سروس اینڈ پوائنٹ ورتݨا، جیہڑا تیز ہے پر عام طور تے مکمل کائنی۔\n\nݙوہاں وچ فرق اے ہے جو تیز آلے وچ عام طور تے کجھ معلومات کائنی ہوندیاں، جیویں شے دا دورانیہ یا قسم (لائیو ویڈیواں تے عام ویڈیواں وچ فرق کائنی تھی سڳدا) تے اے گھٹ شئاں واپس کر سڳدے۔\n\nYouTube ہک ایہو جیہی سروس دی مثال ہے جیہڑی اپݨی RSS فیڈ نال اے تیز طریقہ ݙیندی ہے۔\n\nایں کیتے چُݨاؤ ایں تے ہے جو تساں کیا پسند کریندے ہیوے: رفتار یا درست معلومات۔</string>
     <string name="feed_hide_streams_title">اے سٹریماں ݙکھاؤ</string>
     <string name="feed_show_hide_streams">سٹریماں ݙکھاؤ/لُکاؤ</string>
-    <string name="content_not_supported">اے مواد حالے تئیں NewPipe وچ سہارا کائنی گھندا۔\n\nامید ہے جو اڳلے ورژن وچ ایندا سہارا ہوسی۔</string>
+    <string name="content_not_supported">اے مواد حالے تئیں Resonate وچ سہارا کائنی گھندا۔\n\nامید ہے جو اڳلے ورژن وچ ایندا سہارا ہوسی۔</string>
     <string name="detail_sub_channel_thumbnail_view_description">چینل دی تصویر دا تھمب نیل</string>
     <string name="channel_created_by">%s بݨایا</string>
     <string name="video_detail_by">%s کنوں</string>
@@ -732,12 +732,12 @@
     <string name="no_appropriate_file_manager_message">ایں عمل کیتے کوئی مناسب فائل مینیجر کائنی لبھیا۔\nمہربانی کر تے فائل مینیجر انسٹال کرو یا ڈاؤن لوڈ ترتیباں وچ \'%s\' بند کرݨ دی کوشش کرو</string>
     <string name="no_appropriate_file_manager_message_android_10">ایں عمل کیتے کوئی مناسب فائل مینیجر کائنی لبھیا۔\nمہربانی کر تے سٹوریج ایکسس فریم ورک نال مطابقت رکھݨ آلا فائل مینیجر انسٹال کرو</string>
     <string name="georestricted_content">اے مواد تہاݙے ملک وچ دستیاب کائنی۔</string>
-    <string name="soundcloud_go_plus_content">اے SoundCloud Go+ ٹریک ہے، گھٹ کنوں گھٹ تہاݙے ملک وچ، ایں کیتے NewPipe اینکوں سٹریم یا ڈاؤن لوڈ کائنی کر سڳدا۔</string>
-    <string name="private_content">اے مواد نجی ہے، ایں کیتے NewPipe اینکوں سٹریم یا ڈاؤن لوڈ کائنی کر سڳدا۔</string>
-    <string name="youtube_music_premium_content">اے ویڈیو صرف YouTube Music Premium ممبراں کیتے دستیاب ہے، ایں کیتے NewPipe اینکوں سٹریم یا ڈاؤن لوڈ کائنی کر سڳدا۔</string>
+    <string name="soundcloud_go_plus_content">اے SoundCloud Go+ ٹریک ہے، گھٹ کنوں گھٹ تہاݙے ملک وچ، ایں کیتے Resonate اینکوں سٹریم یا ڈاؤن لوڈ کائنی کر سڳدا۔</string>
+    <string name="private_content">اے مواد نجی ہے، ایں کیتے Resonate اینکوں سٹریم یا ڈاؤن لوڈ کائنی کر سڳدا۔</string>
+    <string name="youtube_music_premium_content">اے ویڈیو صرف YouTube Music Premium ممبراں کیتے دستیاب ہے، ایں کیتے Resonate اینکوں سٹریم یا ڈاؤن لوڈ کائنی کر سڳدا۔</string>
     <string name="account_terminated">اکاؤنٹ ختم کر ݙتا ڳیا</string>
     <string name="account_terminated_service_provides_reason">اکاؤنٹ ختم کر ݙتا ڳیا\n\n%1$s اے وجہ ݙیندی ہے: %2$s</string>
-    <string name="paid_content">اے مواد صرف ادائیگی کرݨ آلے ورتݨ آلیاں کیتے دستیاب ہے، ایں کیتے NewPipe اینکوں سٹریم یا ڈاؤن لوڈ کائنی کر سڳدا۔</string>
+    <string name="paid_content">اے مواد صرف ادائیگی کرݨ آلے ورتݨ آلیاں کیتے دستیاب ہے، ایں کیتے Resonate اینکوں سٹریم یا ڈاؤن لوڈ کائنی کر سڳدا۔</string>
     <string name="night_theme_summary">اپݨی پسندیدہ رات دی تھیم چُݨو — %s</string>
     <string name="night_theme_available">اے اختیار صرف اوں ویلھے دستیاب ہے جݙاں تھیم کیتے %s چُݨیا ونڄے</string>
     <string name="download_has_started">ڈاؤن لوڈ شروع تھی ڳیا</string>
@@ -815,17 +815,17 @@
     <string name="migration_info_6_7_title">SoundCloud سرفہرست 50 صفحہ ہٹا ݙتا ڳیا</string>
     <string name="migration_info_6_7_message">SoundCloud اصل سرفہرست 50 چارٹ بند کر ݙتے ہن۔ متعلقہ ٹیب تہاݙے مرکزی صفحے کنوں ہٹا ݙتی ڳئی ہے۔</string>
     <string name="migration_info_7_8_title">YouTube دا رلایا رجحان ہٹا ݙتا ڳیا</string>
-    <string name="migration_info_7_8_message">YouTube 21 جولائی 2025 کنوں رلایا رجحان آلا صفحہ بند کر ݙتے۔ NewPipe طے شدہ رجحان آلے صفحے دی جاہ رجحان وچلیاں لائیو سٹریماں رکھ ݙتیاں ہن۔\n\nتساں \"ترتیباں &gt; مواد &gt; مرکزی صفحے دا مواد\" وچ وکھرے رجحان آلے صفحے وی چُݨ سڳدے ہیوے۔</string>
+    <string name="migration_info_7_8_message">YouTube 21 جولائی 2025 کنوں رلایا رجحان آلا صفحہ بند کر ݙتے۔ Resonate طے شدہ رجحان آلے صفحے دی جاہ رجحان وچلیاں لائیو سٹریماں رکھ ݙتیاں ہن۔\n\nتساں \"ترتیباں &gt; مواد &gt; مرکزی صفحے دا مواد\" وچ وکھرے رجحان آلے صفحے وی چُݨ سڳدے ہیوے۔</string>
     <string name="entry_deleted">اندراج مٹا ݙتا ڳیا</string>
     <string name="player_http_403">چلیندے ویلھے سرور کنوں HTTP غلطی 403 ملی، ممکنہ طور تے سٹریمنگ URL دی مدت مکݨ یا IP پابندی پاروں</string>
     <string name="player_http_invalid_status">چلیندے ویلھے سرور کنوں HTTP غلطی %1$s ملی</string>
     <string name="youtube_player_http_403">چلیندے ویلھے سرور کنوں HTTP غلطی 403 ملی، ممکنہ طور تے IP پابندی یا سٹریمنگ URL دے ڈی اوبفسکیشن مسئلیاں پاروں</string>
     <string name="sign_in_confirm_not_bot_error">%1$s ڈیٹا ݙیوݨ کنوں انکار کر ݙتے، تے منگݨ آلے دے بوٹ نہ ہووݨ دی تصدیق کیتے لاگ ان منگیندے۔\n\nتہاݙے IP تے %1$s عارضی پابندی لا سڳدے، تساں کجھ ویلھا اُݙیک سڳدے ہیوے یا وکھرا IP ورت سڳدے ہیوے (مثلاً VPN چالو/بند کر تے، یا وائی فائی کنوں موبائل ڈیٹا تے ونڄ تے)۔\n\nودھ معلومات کیتے مہربانی کر تے <a href="%2$s">عام سوالاں دا اے اندراج</a> ݙیکھو۔</string>
     <string name="unsupported_content_in_country">اے مواد ہݨ چُݨے ڳئے مواد دے ملک کیتے دستیاب کائنی۔\n\nاپݨی پسند \"ترتیباں &gt; مواد &gt; طے شدہ مواد دا ملک\" کنوں بدلو۔</string>
-    <string name="kao_dialog_warning">گوگل اینڈرائیڈ ڈویلپر دی تصدیق دی نویں شرط لاڳو کرݨ شروع کر ݙتی ہے جیندے نال برازیل، انڈونیشیا، سنگاپور تے تھائی لینڈ وچ NewPipe انسٹال کرݨ اوکھا تھی ویندے، تے 2027 وچ ایندا عالمی نفاذ طے ہے۔\n\nجے شرطاں نہ بدلیاں ڳئیاں تاں نیڑے مستقبل وچ تصدیق شدہ اینڈرائیڈ ڈیوائساں تے NewPipe انسٹال کرݨ اوکھا یا ناممکن تھی سڳدے۔</string>
+    <string name="kao_dialog_warning">گوگل اینڈرائیڈ ڈویلپر دی تصدیق دی نویں شرط لاڳو کرݨ شروع کر ݙتی ہے جیندے نال برازیل، انڈونیشیا، سنگاپور تے تھائی لینڈ وچ Resonate انسٹال کرݨ اوکھا تھی ویندے، تے 2027 وچ ایندا عالمی نفاذ طے ہے۔\n\nجے شرطاں نہ بدلیاں ڳئیاں تاں نیڑے مستقبل وچ تصدیق شدہ اینڈرائیڈ ڈیوائساں تے Resonate انسٹال کرݨ اوکھا یا ناممکن تھی سڳدے۔</string>
     <string name="kao_dialog_more_info">تفصیلاں</string>
     <string name="kao_solution">حل</string>
-    <string name="api23_requirement_dialog_title">NewPipe اینڈرائیڈ 5 دا سہارا چھوڑیندا پئے</string>
-    <string name="api23_requirement_dialog_message">بدقسمتی نال NewPipe کجھ ایہو جیہیاں لائبریریاں تے انحصار کریندے جنہاں اینڈرائیڈ 5.0 تے 5.1 دا سہارا چھوڑ ݙتے۔ ایں کیتے NewPipe دی اڳلی ریلیز افسوس نال صرف اینڈرائیڈ 6 یا اُتے آلیاں ڈیوائساں تے چلسی۔ بلاگ پوسٹ وچ ودھ پڑھو۔</string>
+    <string name="api23_requirement_dialog_title">Resonate اینڈرائیڈ 5 دا سہارا چھوڑیندا پئے</string>
+    <string name="api23_requirement_dialog_message">بدقسمتی نال Resonate کجھ ایہو جیہیاں لائبریریاں تے انحصار کریندے جنہاں اینڈرائیڈ 5.0 تے 5.1 دا سہارا چھوڑ ݙتے۔ ایں کیتے Resonate دی اڳلی ریلیز افسوس نال صرف اینڈرائیڈ 6 یا اُتے آلیاں ڈیوائساں تے چلسی۔ بلاگ پوسٹ وچ ودھ پڑھو۔</string>
     <string name="api23_requirement_dialog_blogpost">بلاگ پوسٹ</string>
 </resources>
