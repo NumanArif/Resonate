@@ -50,7 +50,8 @@ STORE_PASS="${RESONATE_KEYSTORE_PASSWORD:-$(keychain_password resonate-keystore-
 KEY_PASS="${RESONATE_KEY_PASSWORD:-$(keychain_password resonate-key-password)}"
 KEY_PASS="${KEY_PASS:-$STORE_PASS}"
 
-keytool -list -keystore "$KEYSTORE" -alias "$ALIAS" -storepass "$STORE_PASS" >/dev/null 2>&1 \
+RESONATE_KEYSTORE_PASSWORD="$STORE_PASS" keytool -list -keystore "$KEYSTORE" -alias "$ALIAS" \
+    -storepass:env RESONATE_KEYSTORE_PASSWORD >/dev/null 2>&1 \
     || fail "Cannot open keystore/alias with the stored password. Run scripts/setup-signing.sh again."
 
 command -v gh >/dev/null || fail "GitHub CLI (gh) is not installed"
@@ -87,20 +88,14 @@ EOF
     NEW_VERSION="$MAJOR.$MINOR.$PATCH"
     NEW_CODE=$((CODE + 1))
     echo "Bump:      $VERSION (code $CODE) -> $NEW_VERSION (code $NEW_CODE)"
-    if [ $CHECK_ONLY -eq 0 ]; then
-        sed -i '' -e "s/^const val RESONATE_VERSION_CODE = .*/const val RESONATE_VERSION_CODE = $NEW_CODE/" \
-            -e "s/^const val RESONATE_VERSION_NAME = .*/const val RESONATE_VERSION_NAME = \"$NEW_VERSION\"/" "$CONFIG"
-        git add "$CONFIG"
-        git commit -q -m "chore: bump version to $NEW_VERSION"
-        git push -q origin "$BRANCH"
-    fi
     CODE=$NEW_CODE
     VERSION=$NEW_VERSION
     TAG="v$VERSION"
 fi
 
-if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
-    fail "Release $TAG already exists. Bump RESONATE_VERSION_CODE and RESONATE_VERSION_NAME."
+EXISTING_TAGS=$(gh release list --repo "$REPO" --limit 200 --json tagName --jq '.[].tagName' 2>/dev/null || true)
+if printf '%s\n' "$EXISTING_TAGS" | grep -qx "$TAG" || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+    fail "Release or tag $TAG already exists on GitHub (possibly an unpublished draft). Delete the draft or run ./release again to bump."
 fi
 
 PREVIOUS_CODE=$(gh release download --repo "$REPO" --pattern update.json --output - 2>/dev/null \
@@ -117,15 +112,33 @@ if [ $CHECK_ONLY -eq 1 ]; then
     exit 0
 fi
 
+BUMP_PENDING=0
+revert_bump() {
+    if [ $BUMP_PENDING -eq 1 ]; then
+        git checkout -- "$CONFIG" 2>/dev/null || true
+        echo "Build did not finish: version bump reverted." >&2
+    fi
+}
+trap revert_bump EXIT
+
+if [ -n "$BUMP" ]; then
+    sed -i '' -e "s/^const val RESONATE_VERSION_CODE = .*/const val RESONATE_VERSION_CODE = $CODE/" \
+        -e "s/^const val RESONATE_VERSION_NAME = .*/const val RESONATE_VERSION_NAME = \"$VERSION\"/" "$CONFIG"
+    BUMP_PENDING=1
+fi
+
+OUT="app/build/outputs/apk/release"
+rm -f "$OUT"/*.apk
+
 RESONATE_KEYSTORE="$KEYSTORE" \
 RESONATE_KEYSTORE_PASSWORD="$STORE_PASS" \
 RESONATE_KEY_ALIAS="$ALIAS" \
 RESONATE_KEY_PASSWORD="$KEY_PASS" \
     ./gradlew :app:assembleRelease --console=plain
 
-OUT="app/build/outputs/apk/release"
 APK_SRC=$(ls "$OUT"/*.apk 2>/dev/null | head -n 1 || true)
 [ -n "$APK_SRC" ] || fail "No release APK produced in $OUT"
+case "$APK_SRC" in *unsigned*) fail "Release APK is unsigned: $APK_SRC" ;; esac
 
 mkdir -p dist
 APK_NAME="Resonate_${CODE}_${VERSION}.apk"
@@ -141,6 +154,13 @@ echo "Make sure this is identical for every release."
 SHA=$(shasum -a 256 "dist/$APK_NAME" | cut -d' ' -f1)
 printf '{"versionCode": %s, "versionName": "%s", "apk": "%s", "sha256": "%s"}\n' \
     "$CODE" "$VERSION" "$APK_NAME" "$SHA" > dist/update.json
+
+if [ $BUMP_PENDING -eq 1 ]; then
+    git add "$CONFIG"
+    git commit -q -m "chore: bump version to $VERSION"
+    BUMP_PENDING=0
+    git push -q origin "$BRANCH"
+fi
 
 DRAFT_FLAG="--draft"
 [ $PUBLISH -eq 1 ] && DRAFT_FLAG=""
