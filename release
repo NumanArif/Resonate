@@ -1,0 +1,33 @@
+#!/bin/bash
+# One-command release.
+#   ./release                  bump patch, build, sign, create a DRAFT GitHub release
+#   ./release minor            bump minor instead (also: major)
+#   ./release --publish        publish immediately instead of creating a draft
+#   ./release --check          validate everything, build nothing
+# The very first release (no GitHub release yet) is built without a bump.
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+REPO="NumanArif/Resonate"
+LEVEL="patch"
+ARGS=()
+
+for arg in "$@"; do
+    case "$arg" in
+        patch|minor|major) LEVEL="$arg" ;;
+        *) ARGS+=("$arg") ;;
+    esac
+done
+
+if ! security find-generic-password -a "$USER" -s resonate-keystore-password >/dev/null 2>&1; then
+    echo "First run: storing your keystore password in the macOS Keychain."
+    ./scripts/setup-signing.sh
+fi
+
+if gh release list --repo "$REPO" --limit 1 2>/dev/null | grep -q .; then
+    exec ./scripts/release.sh --bump "$LEVEL" ${ARGS[@]+"${ARGS[@]}"}
+else
+    echo "No previous release found: releasing the current version without a bump."
+    exec ./scripts/release.sh ${ARGS[@]+"${ARGS[@]}"}
+fi

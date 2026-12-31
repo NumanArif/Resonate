@@ -1,29 +1,154 @@
-#!/bin/sh
-set -eu
+#!/bin/bash
+# Usage: scripts/release.sh [--bump patch|minor|major] [--publish] [--check]
+#   (default)  builds a signed APK and creates a DRAFT GitHub release (phones do not see drafts)
+#   --bump X   raises RESONATE_VERSION_CODE by 1 and the version name (patch, minor or major),
+#              commits "chore: bump version to X" and pushes, then releases
+#   --publish  creates the release as published (phones will be forced to update)
+#   --check    only verifies the environment, builds nothing (with --bump: shows the next version)
+set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-: "${RESONATE_KEYSTORE:?Set RESONATE_KEYSTORE to your keystore path}"
-: "${RESONATE_KEYSTORE_PASSWORD:?Set RESONATE_KEYSTORE_PASSWORD}"
-: "${RESONATE_KEY_ALIAS:?Set RESONATE_KEY_ALIAS}"
-: "${RESONATE_KEY_PASSWORD:?Set RESONATE_KEY_PASSWORD}"
-
-./gradlew :app:assembleRelease
-
-OUT="app/build/outputs/apk/release"
-APK_SRC=$(ls "$OUT"/*.apk | head -n 1)
+REPO="NumanArif/Resonate"
+KEYSTORE="${RESONATE_KEYSTORE:-$HOME/Desktop/resonate-release.jks}"
+ALIAS="${RESONATE_KEY_ALIAS:-resonate}"
 CONFIG="buildSrc/src/main/kotlin/ProjectConfig.kt"
+PUBLISH=0
+CHECK_ONLY=0
+BUMP=""
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --publish) PUBLISH=1 ;;
+        --check) CHECK_ONLY=1 ;;
+        --bump)
+            shift
+            BUMP="${1:-}"
+            case "$BUMP" in
+                patch|minor|major) ;;
+                *) echo "--bump needs patch, minor or major" >&2; exit 2 ;;
+            esac
+            ;;
+        *) echo "Unknown option: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+fail() {
+    echo "ERROR: $*" >&2
+    exit 1
+}
+
+keychain_password() {
+    security find-generic-password -a "$USER" -s "$1" -w 2>/dev/null || true
+}
+
+[ -f "$KEYSTORE" ] || fail "Keystore not found at $KEYSTORE (set RESONATE_KEYSTORE)"
+
+STORE_PASS="${RESONATE_KEYSTORE_PASSWORD:-$(keychain_password resonate-keystore-password)}"
+[ -n "$STORE_PASS" ] || fail "No keystore password. Run scripts/setup-signing.sh once."
+KEY_PASS="${RESONATE_KEY_PASSWORD:-$(keychain_password resonate-key-password)}"
+KEY_PASS="${KEY_PASS:-$STORE_PASS}"
+
+keytool -list -keystore "$KEYSTORE" -alias "$ALIAS" -storepass "$STORE_PASS" >/dev/null 2>&1 \
+    || fail "Cannot open keystore/alias with the stored password. Run scripts/setup-signing.sh again."
+
+command -v gh >/dev/null || fail "GitHub CLI (gh) is not installed"
+gh auth status >/dev/null 2>&1 || fail "gh is not logged in (run: gh auth login)"
+
+JAVA_HOME="${JAVA_HOME:-$(/usr/libexec/java_home -v 21 2>/dev/null || true)}"
+[ -n "$JAVA_HOME" ] || fail "JDK 21 not found (set JAVA_HOME)"
+export JAVA_HOME
+
+APKSIGNER=$(ls "$HOME"/Library/Android/sdk/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n 1 || true)
+[ -n "$APKSIGNER" ] || fail "apksigner not found in the Android SDK build-tools"
+
 CODE=$(grep -E 'RESONATE_VERSION_CODE =' "$CONFIG" | grep -o '[0-9]*')
 VERSION=$(grep -E 'RESONATE_VERSION_NAME =' "$CONFIG" | sed 's/.*"\(.*\)".*/\1/')
+TAG="v$VERSION"
+
+python3 -I scripts/rebrand.py >/dev/null
+[ -z "$(git status --porcelain)" ] || fail "Working tree is not clean (commit or stash first; rebrand.py may have changed files)"
+
+git fetch origin --quiet
+BRANCH=$(git branch --show-current)
+[ "$(git rev-parse HEAD)" = "$(git rev-parse "origin/$BRANCH" 2>/dev/null || echo none)" ] \
+    || fail "HEAD is not pushed to origin/$BRANCH (run: git push)"
+
+if [ -n "$BUMP" ]; then
+    IFS=. read -r MAJOR MINOR PATCH <<EOF
+$VERSION
+EOF
+    case "$BUMP" in
+        major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+        minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+        patch) PATCH=$((PATCH + 1)) ;;
+    esac
+    NEW_VERSION="$MAJOR.$MINOR.$PATCH"
+    NEW_CODE=$((CODE + 1))
+    echo "Bump:      $VERSION (code $CODE) -> $NEW_VERSION (code $NEW_CODE)"
+    if [ $CHECK_ONLY -eq 0 ]; then
+        sed -i '' -e "s/^const val RESONATE_VERSION_CODE = .*/const val RESONATE_VERSION_CODE = $NEW_CODE/" \
+            -e "s/^const val RESONATE_VERSION_NAME = .*/const val RESONATE_VERSION_NAME = \"$NEW_VERSION\"/" "$CONFIG"
+        git add "$CONFIG"
+        git commit -q -m "chore: bump version to $NEW_VERSION"
+        git push -q origin "$BRANCH"
+    fi
+    CODE=$NEW_CODE
+    VERSION=$NEW_VERSION
+    TAG="v$VERSION"
+fi
+
+if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+    fail "Release $TAG already exists. Bump RESONATE_VERSION_CODE and RESONATE_VERSION_NAME."
+fi
+
+PREVIOUS_CODE=$(gh release download --repo "$REPO" --pattern update.json --output - 2>/dev/null \
+    | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["versionCode"])' 2>/dev/null || echo 0)
+[ "$CODE" -gt "$PREVIOUS_CODE" ] || fail "versionCode $CODE must be greater than the latest release ($PREVIOUS_CODE). Use --bump patch."
+
+echo "Version:   $VERSION (code $CODE), previous code $PREVIOUS_CODE"
+echo "Keystore:  $KEYSTORE (alias $ALIAS)"
+echo "Branch:    $BRANCH @ $(git rev-parse --short HEAD)"
+echo "Release:   $([ $PUBLISH -eq 1 ] && echo PUBLISHED || echo DRAFT)"
+
+if [ $CHECK_ONLY -eq 1 ]; then
+    echo "Check passed. Nothing was built."
+    exit 0
+fi
+
+RESONATE_KEYSTORE="$KEYSTORE" \
+RESONATE_KEYSTORE_PASSWORD="$STORE_PASS" \
+RESONATE_KEY_ALIAS="$ALIAS" \
+RESONATE_KEY_PASSWORD="$KEY_PASS" \
+    ./gradlew :app:assembleRelease --console=plain
+
+OUT="app/build/outputs/apk/release"
+APK_SRC=$(ls "$OUT"/*.apk 2>/dev/null | head -n 1 || true)
+[ -n "$APK_SRC" ] || fail "No release APK produced in $OUT"
 
 mkdir -p release
+rm -f release/Resonate.apk release/update.json
 cp "$APK_SRC" release/Resonate.apk
-SHA=$(shasum -a 256 release/Resonate.apk | cut -d' ' -f1)
 
+"$APKSIGNER" verify --print-certs release/Resonate.apk > release/signing-report.txt \
+    || fail "APK signature verification failed"
+CERT_SHA=$(grep 'certificate SHA-256 digest' release/signing-report.txt | head -n 1 | awk '{print $NF}')
+echo "Signer certificate SHA-256: $CERT_SHA"
+echo "Make sure this is identical for every release."
+
+SHA=$(shasum -a 256 release/Resonate.apk | cut -d' ' -f1)
 printf '{"versionCode": %s, "versionName": "%s", "apk": "Resonate.apk", "sha256": "%s"}\n' \
     "$CODE" "$VERSION" "$SHA" > release/update.json
 
-gh release create "v$VERSION" release/Resonate.apk release/update.json \
-    --repo NumanArif/Resonate --title "Resonate $VERSION" --notes "Resonate $VERSION"
+DRAFT_FLAG="--draft"
+[ $PUBLISH -eq 1 ] && DRAFT_FLAG=""
 
-echo "Released $VERSION (versionCode $CODE, sha256 $SHA)"
+# shellcheck disable=SC2086
+gh release create "$TAG" release/Resonate.apk release/update.json \
+    --repo "$REPO" --target "$(git rev-parse HEAD)" \
+    --title "Resonate $VERSION" --notes "Resonate $VERSION" $DRAFT_FLAG
+
+echo
+echo "Done: $TAG (versionCode $CODE, sha256 $SHA)"
+[ $PUBLISH -eq 1 ] || echo "Draft created. Review it on GitHub and click Publish when ready."

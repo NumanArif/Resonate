@@ -5,30 +5,39 @@ Personal, ad-free background audio player. A fork of [NewPipe](https://github.co
 - Application ID: `com.na.resonate` (Java namespace stays `org.schabi.newpipe` so upstream merges stay clean)
 - Version: `RESONATE_VERSION_CODE` / `RESONATE_VERSION_NAME` in `buildSrc/src/main/kotlin/ProjectConfig.kt` (starts at 1 / 1.0.0)
 
-## One-time: create a signing key (keep it private, back it up)
+## One-time: signing key
 
-    keytool -genkeypair -v -keystore ~/resonate-release.jks -alias resonate \
-        -keyalg RSA -keysize 4096 -validity 10000
+The keystore lives at `~/Desktop/resonate-release.jks` (alias `resonate`). Back it up outside this machine. If it is lost, installed copies can never update. Never commit it.
 
-Never commit the keystore. If you lose it you cannot update installed copies.
+Store its password in the macOS Keychain once (nothing is written to disk or to the repo):
 
-## Release a new version
+    ./scripts/setup-signing.sh
 
-1. Merge upstream (when YouTube breaks things):
+## Release in one command
 
-       git fetch upstream
-       git merge upstream/master
+    ./release                # bump patch, build, sign, create a draft GitHub release
+    ./release minor          # or major
+    ./release --publish      # publish immediately instead of a draft
+    ./release --check        # validate only
 
-2. Raise `RESONATE_VERSION_CODE` (must increase every release) and `RESONATE_VERSION_NAME` in `buildSrc/src/main/kotlin/ProjectConfig.kt`. Merging upstream will conflict on this file whenever upstream changes SDK or version lines: keep your names and take upstream's new SDK numbers.
-3. Export the signing variables and run the script:
+It asks for the keystore password on the very first run (Keychain), releases the first version without a bump, and bumps every later one. Commit and push your changes first. The detailed steps below are what it does for you.
 
-       export RESONATE_KEYSTORE=$HOME/resonate-release.jks
-       export RESONATE_KEYSTORE_PASSWORD=...
-       export RESONATE_KEY_ALIAS=resonate
-       export RESONATE_KEY_PASSWORD=...
-       ./scripts/release.sh
+## Release a new version (what the command does)
 
-The script builds a signed release APK, writes `update.json` (version code, name, SHA-256) and publishes both to a GitHub release.
+1. Merge upstream when YouTube breaks things (see `migration_decision.md`), then commit and push your changes.
+2. Version bump is automatic: add `--bump patch` (or `minor` / `major`) to the release command below. It raises `RESONATE_VERSION_CODE` by 1, updates `RESONATE_VERSION_NAME`, commits `chore: bump version to X` and pushes. The very first release (1.0.0, code 1) needs no bump.
+3. Check the environment without building anything:
+
+       ./scripts/release.sh --check
+
+4. Build and create a **draft** release (phones do not see drafts):
+
+       ./scripts/release.sh                   # first release, as is
+       ./scripts/release.sh --bump patch      # every later release
+
+5. Install `release/Resonate.apk` on a test phone, check it, then click Publish on the draft in GitHub, or run `./scripts/release.sh --publish` instead of step 4 to publish immediately.
+
+The script reads the password from the Keychain, rebrands, refuses to run on a dirty or unpushed tree or when the version did not increase, builds with the release key, verifies the APK signature with `apksigner`, prints the signer certificate SHA-256 (it must be the same for every release), writes `update.json` and creates the GitHub release.
 
 ## In-app forced update
 

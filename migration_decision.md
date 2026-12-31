@@ -49,9 +49,21 @@ The work is intentionally a thin patch on top of upstream. Every decision below 
 - `app/build.gradle.kts` has a `resonateRelease` signing config read from `RESONATE_KEYSTORE`,
   `RESONATE_KEYSTORE_PASSWORD`, `RESONATE_KEY_ALIAS`, `RESONATE_KEY_PASSWORD` (Gradle properties or env vars).
   Release builds use it only when `RESONATE_KEYSTORE` is set.
-- `scripts/release.sh` builds a signed APK, writes `release/update.json` (versionCode, versionName, apk name, SHA-256)
-  and runs `gh release create v<version> Resonate.apk update.json`.
-- `RESONATE.md` documents the key creation and release steps for the owner.
+- Keystore: `~/Desktop/resonate-release.jks`, alias `resonate` (override with `RESONATE_KEYSTORE`). The password is stored in
+  the macOS Keychain (service `resonate-keystore-password`, optional `resonate-key-password`) by `scripts/setup-signing.sh`.
+  Agents must never ask for, print, log or write the password, and must never run `setup-signing.sh` on the owner's behalf.
+- `scripts/release.sh [--bump patch|minor|major] [--publish] [--check]` is the only supported way to release. It reads the
+  Keychain, runs `rebrand.py`, requires a clean and pushed tree, then (with `--bump`) raises `RESONATE_VERSION_CODE` by 1,
+  updates `RESONATE_VERSION_NAME`, commits `chore: bump version to X` and pushes. It requires a new tag and a higher version
+  code than the latest GitHub release (read from the release's `update.json`), builds `assembleRelease`,
+  verifies the APK with `apksigner`, prints the signer certificate SHA-256, writes `release/update.json`
+  (versionCode, versionName, apk, SHA-256) and runs `gh release create` as a draft (default) or published (`--publish`).
+  Drafts are invisible to the in-app updater, so the owner can test the APK before publishing.
+- `./release` (repo root) is the owner's one-command entry point. It runs `scripts/setup-signing.sh` on first use, releases
+  the first version without a bump, then calls `scripts/release.sh --bump <patch|minor|major>`. It is deliberately a shell
+  wrapper and not a Gradle task: a Gradle task would run Gradle inside Gradle, and the version constants live in `buildSrc`
+  (compiled before the build starts), so a bump during the build would not be picked up.
+- `RESONATE.md` documents the owner's steps.
 
 ### 3. Hardening (from a security review of NewPipe's source)
 - `AndroidManifest.xml`: `allowBackup="false"`; removed `SYSTEM_ALERT_WINDOW` (popup player is therefore unavailable,
@@ -118,7 +130,8 @@ Do not "fix" these; they are legal attribution or internal identifiers:
 5. Build: `JAVA_HOME=<JDK 21> ./gradlew :app:assembleDebug` (this also runs ktlint and checkstyle).
 6. Verify the APK: `aapt2 dump badging` shows package `com.na.resonate.debug`, label "Resonate Debug";
    `aapt2 dump strings ... | grep NewPipe` shows only the upstream GitHub URL.
-7. Bump `RESONATE_VERSION_CODE` and `RESONATE_VERSION_NAME`, run `scripts/release.sh` with the signing variables set.
+7. Commit and push the merge, then release with `./release` (it bumps the version automatically; never hand-edit
+   the version lines or export signing variables).
 
 ## Build and environment notes
 - JDK 21 required (`JAVA_HOME=/Users/narif/Library/Java/JavaVirtualMachines/openjdk-21.0.2/Contents/Home`), Android SDK
@@ -129,7 +142,9 @@ Do not "fix" these; they are legal attribution or internal identifiers:
 
 ## Status and open items
 - Verified: debug build succeeds, APK shows `com.na.resonate.debug`, "Resonate Debug", 1.0.0 (1).
-- Not verified: updater on a real device, Bluetooth/car playback, release signing (no keystore yet), Android Auto.
-- Open: create the signing keystore; first manual install; publish v1.0.0 release; decide whether to rename the internal
-  namespaces (currently deliberately no).
-- Nothing has been committed or pushed yet unless `git log` shows otherwise. Never commit or push without the owner's request.
+- Done: signing keystore created by the owner at `~/Desktop/resonate-release.jks`; release tooling written (`./release`,
+  `scripts/release.sh`, `scripts/setup-signing.sh`).
+- Not verified: a full `./release` run, updater on a real device, Bluetooth/car playback, Android Auto.
+- Open: first release (v1.0.0) and first manual install; test the updater with a v1.0.1.
+- Decided: keep the internal namespaces `org.schabi.newpipe` and `net.newpipe.app` (owner confirmed).
+- Never commit or push without the owner's request.
