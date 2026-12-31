@@ -7,7 +7,7 @@ Personal, ad-free background audio player. A fork of [NewPipe](https://github.co
 
 ## One-time: signing key
 
-The keystore lives at `~/Desktop/resonate-release.jks` (alias `resonate`). Back it up outside this machine. If it is lost, installed copies can never update. Never commit it.
+The keystore lives at `~/.resonate/resonate-release.jks` (alias `resonate`; copied automatically from `~/Desktop/resonate-release.jks`, because macOS blocks the Gradle daemon from reading files on the Desktop). Back it up outside this machine. If it is lost, installed copies can never update. Never commit it.
 
 Store its password in the macOS Keychain once (nothing is written to disk or to the repo):
 

@@ -49,7 +49,7 @@ The work is intentionally a thin patch on top of upstream. Every decision below 
 - `app/build.gradle.kts` has a `resonateRelease` signing config read from `RESONATE_KEYSTORE`,
   `RESONATE_KEYSTORE_PASSWORD`, `RESONATE_KEY_ALIAS`, `RESONATE_KEY_PASSWORD` (Gradle properties or env vars).
   Release builds use it only when `RESONATE_KEYSTORE` is set.
-- Keystore: `~/Desktop/resonate-release.jks`, alias `resonate` (override with `RESONATE_KEYSTORE`). The password is stored in
+- Keystore: `~/.resonate/resonate-release.jks` (never inside Desktop/Documents: macOS privacy blocks the Gradle daemon, "Operation not permitted"), alias `resonate` (override with `RESONATE_KEYSTORE`). The password is stored in
   the macOS Keychain (service `resonate-keystore-password`, optional `resonate-key-password`) by `scripts/setup-signing.sh`.
   Agents must never ask for, print, log or write the password, and must never run `setup-signing.sh` on the owner's behalf.
 - `scripts/release.sh [--bump patch|minor|major] [--publish] [--check]` is the only supported way to release. It reads the

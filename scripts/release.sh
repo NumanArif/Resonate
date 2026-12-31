@@ -10,7 +10,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 REPO="NumanArif/Resonate"
-KEYSTORE="${RESONATE_KEYSTORE:-$HOME/Desktop/resonate-release.jks}"
+KEYSTORE="${RESONATE_KEYSTORE:-$HOME/.resonate/resonate-release.jks}"
+LEGACY_KEYSTORE="$HOME/Desktop/resonate-release.jks"
 ALIAS="${RESONATE_KEY_ALIAS:-resonate}"
 CONFIG="buildSrc/src/main/kotlin/ProjectConfig.kt"
 PUBLISH=0
@@ -43,6 +44,13 @@ keychain_password() {
     security find-generic-password -a "$USER" -s "$1" -w 2>/dev/null || true
 }
 
+if [ ! -f "$KEYSTORE" ] && [ -f "$LEGACY_KEYSTORE" ] && [ "$KEYSTORE" = "$HOME/.resonate/resonate-release.jks" ]; then
+    echo "Copying keystore out of Desktop (macOS blocks the Gradle daemon from reading it) to $KEYSTORE"
+    mkdir -p "$HOME/.resonate"
+    chmod 700 "$HOME/.resonate"
+    cp "$LEGACY_KEYSTORE" "$KEYSTORE" || fail "Could not copy the keystore. Run: mkdir -p ~/.resonate && cp $LEGACY_KEYSTORE $KEYSTORE"
+    chmod 600 "$KEYSTORE"
+fi
 [ -f "$KEYSTORE" ] || fail "Keystore not found at $KEYSTORE (set RESONATE_KEYSTORE)"
 
 STORE_PASS="${RESONATE_KEYSTORE_PASSWORD:-$(keychain_password resonate-keystore-password)}"

@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-KEYSTORE="${RESONATE_KEYSTORE:-$HOME/Desktop/resonate-release.jks}"
+KEYSTORE="${RESONATE_KEYSTORE:-$HOME/.resonate/resonate-release.jks}"
+[ -f "$KEYSTORE" ] || KEYSTORE="$HOME/Desktop/resonate-release.jks"
 ALIAS="${RESONATE_KEY_ALIAS:-resonate}"
 
 if [ ! -f "$KEYSTORE" ]; then
