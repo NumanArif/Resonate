@@ -56,7 +56,7 @@ The work is intentionally a thin patch on top of upstream. Every decision below 
   Keychain, runs `rebrand.py`, requires a clean and pushed tree, then (with `--bump`) raises `RESONATE_VERSION_CODE` by 1,
   updates `RESONATE_VERSION_NAME`, commits `chore: bump version to X` and pushes. It requires a new tag and a higher version
   code than the latest GitHub release (read from the release's `update.json`), builds `assembleRelease`,
-  verifies the APK with `apksigner`, prints the signer certificate SHA-256, writes `release/update.json`
+  verifies the APK with `apksigner`, prints the signer certificate SHA-256, writes `dist/update.json`
   (versionCode, versionName, apk, SHA-256) and runs `gh release create` as a draft (default) or published (`--publish`).
   Drafts are invisible to the in-app updater, so the owner can test the APK before publishing.
 - `./release` (repo root) is the owner's one-command entry point. It runs `scripts/setup-signing.sh` on first use, releases

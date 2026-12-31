@@ -127,25 +127,25 @@ OUT="app/build/outputs/apk/release"
 APK_SRC=$(ls "$OUT"/*.apk 2>/dev/null | head -n 1 || true)
 [ -n "$APK_SRC" ] || fail "No release APK produced in $OUT"
 
-mkdir -p release
-rm -f release/Resonate.apk release/update.json
-cp "$APK_SRC" release/Resonate.apk
+mkdir -p dist
+rm -f dist/Resonate.apk dist/update.json
+cp "$APK_SRC" dist/Resonate.apk
 
-"$APKSIGNER" verify --print-certs release/Resonate.apk > release/signing-report.txt \
+"$APKSIGNER" verify --print-certs dist/Resonate.apk > dist/signing-report.txt \
     || fail "APK signature verification failed"
-CERT_SHA=$(grep 'certificate SHA-256 digest' release/signing-report.txt | head -n 1 | awk '{print $NF}')
+CERT_SHA=$(grep 'certificate SHA-256 digest' dist/signing-report.txt | head -n 1 | awk '{print $NF}')
 echo "Signer certificate SHA-256: $CERT_SHA"
 echo "Make sure this is identical for every release."
 
-SHA=$(shasum -a 256 release/Resonate.apk | cut -d' ' -f1)
+SHA=$(shasum -a 256 dist/Resonate.apk | cut -d' ' -f1)
 printf '{"versionCode": %s, "versionName": "%s", "apk": "Resonate.apk", "sha256": "%s"}\n' \
-    "$CODE" "$VERSION" "$SHA" > release/update.json
+    "$CODE" "$VERSION" "$SHA" > dist/update.json
 
 DRAFT_FLAG="--draft"
 [ $PUBLISH -eq 1 ] && DRAFT_FLAG=""
 
 # shellcheck disable=SC2086
-gh release create "$TAG" release/Resonate.apk release/update.json \
+gh release create "$TAG" dist/Resonate.apk dist/update.json \
     --repo "$REPO" --target "$(git rev-parse HEAD)" \
     --title "Resonate $VERSION" --notes "Resonate $VERSION" $DRAFT_FLAG
 

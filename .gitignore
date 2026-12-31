@@ -37,4 +37,4 @@ node_modules/
 *.jks
 *.keystore
 keystore.properties
-release/
+dist/
