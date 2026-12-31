@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2025 NewPipe e.V. <https://newpipe-ev.de>
+// SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 package org.schabi.newpipe.sabr.integration
@@ -24,6 +24,7 @@ import org.schabi.newpipe.sabr.player.SabrMediaSource
 import org.schabi.newpipe.sabr.proto.FormatId
 import org.schabi.newpipe.util.ListHelper
 import org.schabi.newpipe.util.StreamHelper
+import androidx.core.net.toUri
 
 fun interface LegacySourceBuilder {
     fun build(stream: Stream, info: StreamInfo, metadata: MediaItemTag): MediaSource?
@@ -375,7 +376,7 @@ class SabrPlaybackSelector(
     ): MediaItem = MediaItem.Builder()
         .setMediaId(info.id)
         .setTag(metadata)
-        .setUri(Uri.parse(descriptor.config.endpoint.url))
+        .setUri(descriptor.config.endpoint.url.toUri())
         .setCustomCacheKey("$SABR_CACHE_KEY_PREFIX${info.id}")
         .build()
 
