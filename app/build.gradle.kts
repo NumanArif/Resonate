@@ -21,7 +21,7 @@ plugins {
 val gitWorkingBranch = providers.exec {
     commandLine("git", "rev-parse", "--abbrev-ref", "HEAD")
 }.standardOutput.asText.map { it.trim() }
-val defaultBranches = listOf("master", "dev")
+val defaultBranches = listOf("master", "dev", "resonate")
 val workingBranch = gitWorkingBranch.getOrElse("")
 val normalizedWorkingBranch = workingBranch
     .replaceFirst("^[^A-Za-z]+".toRegex(), "")
@@ -33,28 +33,46 @@ kotlin {
 
 configure<ApplicationExtension> {
     compileSdk {
-        version = release(NEWPIPE_VERSION_SDK_COMPILE_MAJOR) {
-            minorApiLevel = NEWPIPE_VERSION_SDK_COMPILE_MINOR
+        version = release(RESONATE_VERSION_SDK_COMPILE_MAJOR) {
+            minorApiLevel = RESONATE_VERSION_SDK_COMPILE_MINOR
         }
     }
-    namespace = NEWPIPE_APPLICATION_ID_OLD
+    namespace = RESONATE_APP_NAMESPACE
 
     defaultConfig {
-        applicationId = NEWPIPE_APPLICATION_ID_OLD
-        resValue("string", "app_name", "NewPipe")
+        applicationId = RESONATE_APPLICATION_ID
+        resValue("string", "app_name", "Resonate")
+        buildConfigField("String", "RESONATE_UPDATE_REPO", "\"NumanArif/Resonate\"")
         minSdk {
-            version = release(NEWPIPE_VERSION_SDK_MIN)
+            version = release(RESONATE_VERSION_SDK_MIN)
         }
         targetSdk {
-            version = release(NEWPIPE_VERSION_SDK_TARGET)
+            version = release(RESONATE_VERSION_SDK_TARGET)
         }
 
-        versionCode = System.getProperty("versionCodeOverride")?.toInt() ?: NEWPIPE_VERSION_CODE
+        versionCode = System.getProperty("versionCodeOverride")?.toInt()
+            ?: RESONATE_VERSION_CODE
 
-        versionName = NEWPIPE_VERSION_NAME
+        versionName = RESONATE_VERSION_NAME
         System.getProperty("versionNameSuffix")?.let { versionNameSuffix = it }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        create("resonateRelease") {
+            val storePath = providers.gradleProperty("RESONATE_KEYSTORE").orNull
+                ?: System.getenv("RESONATE_KEYSTORE")
+            if (storePath != null) {
+                storeFile = file(storePath)
+                storePassword = providers.gradleProperty("RESONATE_KEYSTORE_PASSWORD").orNull
+                    ?: System.getenv("RESONATE_KEYSTORE_PASSWORD")
+                keyAlias = providers.gradleProperty("RESONATE_KEY_ALIAS").orNull
+                    ?: System.getenv("RESONATE_KEY_ALIAS")
+                keyPassword = providers.gradleProperty("RESONATE_KEY_PASSWORD").orNull
+                    ?: System.getenv("RESONATE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -64,17 +82,20 @@ configure<ApplicationExtension> {
             // suffix the app id and the app name with git branch name
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 applicationIdSuffix = ".debug"
-                resValue("string", "app_name", "NewPipe Debug")
+                resValue("string", "app_name", "Resonate Debug")
             } else {
                 applicationIdSuffix = ".debug.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipe $workingBranch")
+                resValue("string", "app_name", "Resonate $workingBranch")
             }
         }
 
         release {
+            if (signingConfigs.getByName("resonateRelease").storeFile != null) {
+                signingConfig = signingConfigs.getByName("resonateRelease")
+            }
             System.getProperty("packageSuffix")?.let { suffix ->
                 applicationIdSuffix = suffix
-                resValue("string", "app_name", "NewPipe $suffix")
+                resValue("string", "app_name", "Resonate $suffix")
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -92,10 +113,10 @@ configure<ApplicationExtension> {
             // suffix the app id and the app name with git branch name
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 applicationIdSuffix = ".continuous"
-                resValue("string", "app_name", "NewPipe Continuous")
+                resValue("string", "app_name", "Resonate Continuous")
             } else {
                 applicationIdSuffix = ".continuous.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipe $workingBranch")
+                resValue("string", "app_name", "Resonate $workingBranch")
             }
         }
     }

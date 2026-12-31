@@ -16,12 +16,12 @@ plugins {
 // Better than adding a third-party dependency for something as simple as this
 // https://stackoverflow.com/a/74771876/8446131
 val buildConfigGenerator by tasks.registering(Sync::class) {
-    val buildConfigPackage = NEWPIPE_APPLICATION_ID_NEW
+    val buildConfigPackage = RESONATE_SHARED_NAMESPACE
     val rawClass = """
         package $buildConfigPackage
 
         object BuildConfig {
-            const val VERSION_NAME = "$NEWPIPE_VERSION_NAME"
+            const val VERSION_NAME = "$RESONATE_VERSION_NAME"
             const val APP_NAME = "NewPipe"
         }
     """.trimIndent()
@@ -87,14 +87,14 @@ kotlin {
     }
 
     android {
-        namespace = NEWPIPE_APPLICATION_ID_NEW
+        namespace = RESONATE_SHARED_NAMESPACE
         compileSdk {
-            version = release(NEWPIPE_VERSION_SDK_COMPILE_MAJOR) {
-                minorApiLevel = NEWPIPE_VERSION_SDK_COMPILE_MINOR
+            version = release(RESONATE_VERSION_SDK_COMPILE_MAJOR) {
+                minorApiLevel = RESONATE_VERSION_SDK_COMPILE_MINOR
             }
         }
         minSdk {
-            version = release(NEWPIPE_VERSION_SDK_MIN)
+            version = release(RESONATE_VERSION_SDK_MIN)
         }
         androidResources {
             enable = true

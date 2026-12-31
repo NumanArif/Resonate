@@ -26,8 +26,8 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = NEWPIPE_APPLICATION_ID_NEW
-            packageVersion = NEWPIPE_VERSION_NAME
+            packageName = RESONATE_SHARED_NAMESPACE
+            packageVersion = RESONATE_VERSION_NAME
         }
     }
 }
